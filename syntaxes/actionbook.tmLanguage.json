@@ -1,0 +1,202 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ActionBook",
+  "scopeName": "source.actionbook",
+  "comment": "ActionBook (.book). Keywords follow crates/actionbook/src/parser.rs; builtins are NATIVES in crates/actionbook/src/natives.rs. Functions from YAML function files (import) are plain function calls.",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#step-options"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.actionbook",
+          "begin": "/\\*\\*",
+          "end": "\\*/",
+          "patterns": [
+            {
+              "name": "keyword.other.documentation.actionbook",
+              "match": "@\\w+"
+            }
+          ]
+        },
+        {
+          "name": "comment.block.actionbook",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.actionbook",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.actionbook",
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.actionbook",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.actionbook",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.actionbook",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.actionbook",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "step-options": {
+      "comment": "STEP \"title\" (lock = ..., wait = ..., nowait = ..., timeout = ...)",
+      "match": "([(,])\\s*(lock|wait|nowait|timeout)\\b(?=\\s*=(?!=))",
+      "captures": {
+        "1": {
+          "name": "punctuation.actionbook"
+        },
+        "2": {
+          "name": "variable.parameter.step-option.actionbook"
+        }
+      }
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.block.actionbook",
+          "match": "(?i)\\b(action|step|rollback)\\b"
+        },
+        {
+          "name": "keyword.control.actionbook",
+          "match": "\\b(if|else|for|in|break)\\b"
+        },
+        {
+          "name": "keyword.other.import.actionbook",
+          "match": "\\bimport\\b"
+        },
+        {
+          "name": "storage.type.actionbook",
+          "match": "\\blet\\b"
+        },
+        {
+          "name": "variable.language.actionbook",
+          "match": "\\b(this|parent)\\b"
+        },
+        {
+          "name": "constant.language.boolean.actionbook",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.actionbook",
+          "match": "\\bnull\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.actionbook",
+          "match": "\\b(log|info|warn|fatal|report|ok|done|fail|handoff|option|sleep|len|str|num|is_none|is_null|is_bool|is_number|is_string|is_array|is_struct|type|first|last|param|has_param|params|meta|arr_contains|arr_find|arr_find_last|arr_filter|arr_count|arr_index|arr_add|arr_add_all|arr_remove|arr_sort|arr_reverse|arr_unique|arr_where|arr_find_where|arr_pluck|arr_slice|arr_group|arr_max|arr_min|arr_copy|arr_deep_copy|str_contains|str_starts_with|str_ends_with|str_index_of|str_replace|str_replace_all|str_split|str_join|str_trim|str_lower|str_upper|str_substr|str_match|abs|min|max|round|ceil|floor|clamp|avg|sum|pct|now|now_sec|format_time|elapsed|json_parse|json_str|json_pretty|json_get|ai_ask|ai_struct|inspect|yaml_parse|yaml_str|properties_parse|properties_str|xml_parse|xml_str|xml_get|has_key|get|set|merge|keys|values|struct_get|struct_has|struct_keys|struct_values|struct_set|struct_del|struct_merge|struct_copy|struct_deep_copy)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.actionbook"
+            }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.actionbook",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.actionbook",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.ternary.actionbook",
+          "match": "\\?|:"
+        },
+        {
+          "name": "keyword.operator.arithmetic.actionbook",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.assignment.actionbook",
+          "match": "="
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.actionbook",
+          "match": "[{}()\\[\\];,.]"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.actionbook",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

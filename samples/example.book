@@ -1,0 +1,27 @@
+/**
+ * @name        = disk_check
+ * @description = Disk usage of one path.
+ * @param       = path: string, optional, "Path to check (default /)"
+ * @timeout     = 60
+ */
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 WhaTap Labs
+// SPDX-License-Identifier: Apache-2.0
+import os_basic;
+
+ACTION "disk check" {
+  STEP "usage" (lock = "disk", wait = 30, timeout = 20) {
+    let path = param("path", "/");
+    let used = disk_used_pct(path);   // from os_basic
+    report({path: path, used: used, note: """multi
+line \"text\" block"""});
+    if used >= 90 && !is_null(used) {
+      fail("disk almost full: " + str(used) + "%");
+    } else {
+      ok(used > 80 ? "warn" : "ok");
+    }
+  }
+  ROLLBACK {
+    log("nothing to undo", null, true, this.name);
+  }
+}

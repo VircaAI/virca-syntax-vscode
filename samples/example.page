@@ -1,0 +1,32 @@
+{%@
+  // SPDX-License-Identifier: Apache-2.0
+  // Copyright (c) 2026 WhaTap Labs
+  @name  = host_disk_review
+  @title = Disk review
+  @param = oid: host, required, "Target host"
+%}
+{%
+let h = query("host", {oid: params.oid});
+let s = "has %} inside string";
+%}
+# Disk Review — {%= h.oname %} **bold**
+
+> [!WARNING]
+> Usage {%= fmt(h.used, "pct1") %}
+
+| Name | OS |
+|---|---|
+{% for r in h.disks { if !r.active { %}
+| {%= r.oname %} | {%= r.os_type %} |
+{% } } %}
+
+Inline `{% not code %}` stays raw and \{% escaped.
+
+```chart
+{"v":1, "x": "{% not code %}"}
+```
+
+***
+
+- item {%= table(h.disks, {columns: "name=Name"}) %}
+1. {%= callout("info", "done") %} and {% report(1); %}

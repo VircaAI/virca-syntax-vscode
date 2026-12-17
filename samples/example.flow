@@ -1,0 +1,23 @@
+/**
+ * @name        = rolling_check
+ * @description = Starts nginx_check on two hosts at once, then waits for both.
+ */
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 WhaTap Labs
+// SPDX-License-Identifier: Apache-2.0
+ACTION "rolling check" {
+  STEP "start" (timeout = 600) {
+    let runs = [];
+    for oid in [101, 102] {
+      let h = book_start(oid, "nginx_check", {port: 80});
+      runs = arr_add(runs, h.br_exid);
+    }
+    let failed = 0;
+    for exid in runs {
+      let r = book_wait(exid, {timeout: 300});
+      if r.status != "success" { failed = failed + 1; }
+    }
+    if failed > 0 { fail(str(failed) + " host(s) failed"); }
+    ok({checked: len(runs), status: book_status(runs[0])});
+  }
+}
