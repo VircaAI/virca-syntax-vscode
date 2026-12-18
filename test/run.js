@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright (c) 2026 WhaTap Labs
 // Tokenizes the samples with the grammars in ../syntaxes (vscode-textmate + vscode-oniguruma,
 // the engine VS Code uses) and checks scopes. Usage: node test/run.js [dump <scope> <file>]
 // Set VIRCA_BOOK to also check another .book file (e.g. a library book of VIRCA open).

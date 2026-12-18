@@ -34,5 +34,5 @@ License: Apache-2.0 (`SPDX-License-Identifier: Apache-2.0`).
 
 ## License
 
-Copyright (c) 2026 WhaTap Labs. The copyright is held by WhaTap Labs.
+Copyright (c) 2026 Whatap Global Inc. and contributors.
 Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).

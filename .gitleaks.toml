@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# gitleaks configuration: the default rule set.
+# CI runs `gitleaks dir` on the tree and `gitleaks git` on the full history (see .github/workflows/ci.yml).
+
+title = "virca-syntax-vscode"
+
+[extend]
+useDefault = true

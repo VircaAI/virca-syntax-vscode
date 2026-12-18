@@ -3,7 +3,6 @@
  * @description = Starts nginx_check on two hosts at once, then waits for both.
  */
 // SPDX-License-Identifier: Apache-2.0
-// Copyright (c) 2026 WhaTap Labs
 // SPDX-License-Identifier: Apache-2.0
 ACTION "rolling check" {
   STEP "start" (timeout = 600) {

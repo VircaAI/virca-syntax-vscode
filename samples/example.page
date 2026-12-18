@@ -1,6 +1,5 @@
 {%@
   // SPDX-License-Identifier: Apache-2.0
-  // Copyright (c) 2026 WhaTap Labs
   @name  = host_disk_review
   @title = Disk review
   @param = oid: host, required, "Target host"

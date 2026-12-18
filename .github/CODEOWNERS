@@ -1,0 +1,12 @@
+# Every path is owned by @VircaAI/maintainers. The paths listed below the `*` line affect
+# the supply chain, licensing or policy checks and are owned by @VircaAI/release-security
+# instead: the last matching line wins.
+*                    @VircaAI/maintainers
+/.github/            @VircaAI/release-security
+/.gitleaks.toml      @VircaAI/release-security
+/package.json        @VircaAI/release-security
+/package-lock.json   @VircaAI/release-security
+/LICENSE             @VircaAI/release-security
+/NOTICE              @VircaAI/release-security
+/CONTRIBUTING.md     @VircaAI/release-security
+/SECURITY.md         @VircaAI/release-security

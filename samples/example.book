@@ -5,7 +5,6 @@
  * @timeout     = 60
  */
 // SPDX-License-Identifier: Apache-2.0
-// Copyright (c) 2026 WhaTap Labs
 // SPDX-License-Identifier: Apache-2.0
 import os_basic;
 

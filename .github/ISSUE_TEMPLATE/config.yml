@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/VircaAI/virca-syntax-vscode/security/advisories/new
+    about: Never report a vulnerability in a public issue. Use GitHub private vulnerability reporting, or email ask@virca.ai if you cannot. See SECURITY.md.
+  - name: VIRCA itself (VSERV, VGENT, Web UI, library)
+    url: https://github.com/VircaAI/virca/issues
+    about: Problems with VIRCA rather than with highlighting belong in VircaAI/virca.
